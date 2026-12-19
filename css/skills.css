@@ -1,0 +1,1 @@
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}.sk span{font-family:var(--serif);color:var(--gold);font-size:1.1rem;letter-spacing:.2em}.sk h3{font-size:1.6rem;margin:.4rem 0 .5rem}.sk p{font-size:.9rem;color:#9fb0c2}
