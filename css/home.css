@@ -1,6 +1,4 @@
 
-/* *main{font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;} */
-
 .hero{padding:5rem 0 4rem;background:radial-gradient(800px 500px at 80% 20%,rgba(201,162,75,.14),transparent),radial-gradient(600px 400px at 0 100%,rgba(29,54,80,.7),transparent)}
 
 
@@ -11,31 +9,91 @@
 .hero h1 em{color:var(white);font-style: normal;}
 .hero h1 {font-size: 9ex;}
 
-.role{font-family:var(--serif);font-size:1.6rem;color:var(--gold2);margin:.8rem 0 1.2rem}.role i{color:var(--mute);margin:0 .3rem;font-style:normal}
+.role{font-size:1.6rem;color:var(--gold2);margin:.8rem 0 1.2rem}.role i{color:var(--mute);margin:0 .3rem;font-style:normal}
 .hero .lead{margin-bottom:2rem}.cta{display:flex;gap:1rem;flex-wrap:wrap}
 .forums{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2.2rem}.forums span{font-size:.72rem;letter-spacing:.08em;padding:.35rem .8rem;border:1px solid var(--line);border-radius:30px;color:#aebccb}
 .hero-map{position:relative}.india-map{width:100%;max-height:560px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
-.land{fill:var(--ink3);stroke:var(--gold);stroke-width:1.2;stroke-linejoin:round}
-.pin-core{fill:var(--gold2)}.pin-ring{fill:none;stroke:var(--gold2);stroke-width:1.5;animation:ping 2.4s infinite}.pin-ring.r2{animation-delay:1.2s}
-@keyframes ping{from{r:7;opacity:.9}to{r:34;opacity:0}}
-.leader{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:3 3}.map-label{fill:#fff;font-family:var(--serif);font-size:20px;font-weight:600}.map-sub{fill:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+
+/* Map of India */
+/* .land{fill:var(--ink3);stroke:var(--gold);stroke-width:1.2;stroke-linejoin:round} */
+
+/* Old "New Map CSS" (replaced below):
+.india-map { fill: #172b3a; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: round; }
+.state { transition: fill 0.3s ease; cursor: pointer; }
+.state:hover { fill: #20c997; }
+*/
+
+/* =====================================================================
+   NEW INDIA MAP (HERO) — START   (HTML: index.html → "NEW INDIA MAP (HERO)")
+   ===================================================================== */
+/* every state: dark fill + thin gold border line */
+.india-map .state{fill:#172b3a;stroke:rgba(228,199,122,.55);stroke-width:.6;stroke-linejoin:round;transition:fill .3s ease;cursor:pointer}
+.india-map .state:hover{fill:#24425f}                 /* state hover colour */
+.india-map .st-haryana{fill:#1f3a55}                  /* Haryana (Gurugram, Nuh) */
+.india-map .st-delhi{fill:var(--gold);stroke:var(--gold2)} /* Delhi highlighted */
+/* Delhi NCR pin */
+.hpin{cursor:pointer;outline:none}
+.pin-core{fill:var(--gold2);stroke:var(--ink);stroke-width:1.5}
+.pin-ring{fill:none;stroke:var(--gold2);stroke-width:1.5;animation:ping 2.4s infinite}.pin-ring.r2{animation-delay:1.2s}
+.hpin:hover .pin-core,.hpin:focus .pin-core,.hpin.open .pin-core{fill:#fff}
+@keyframes ping{from{r:6;opacity:.9}to{r:34;opacity:0}}
+/* NEW INDIA MAP (HERO) — END */
+
+/* =====================================================================
+   SHARED MAP POP-UP (used by hero map + NCR courts map)
+   ===================================================================== */
+.map-pop{position:absolute;z-index:5;width:250px;padding:1rem 1.1rem 1.05rem;background:rgba(13,27,42,.97);border:1px solid var(--gold);border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);
+  transform:translate(-50%,calc(-100% - 18px)) scale(.96);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.map-pop:after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-7px;width:12px;height:12px;background:inherit;border:1px solid var(--gold);border-width:0 1px 1px 0;transform:translateX(-50%) rotate(45deg)}
+.map-pop.show{opacity:1;pointer-events:auto;transform:translate(-50%,calc(-100% - 18px))}
+.map-pop.below{transform:translate(-50%,18px) scale(.96)}.map-pop.below.show{transform:translate(-50%,18px)}
+.map-pop.below:after{bottom:auto;top:-7px;border-width:1px 0 0 1px}
+.map-pop .pop-k{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.map-pop h4{font-size:1.35rem;color:#fff;line-height:1.15;margin-bottom:.35rem}
+.map-pop p{font-size:.8rem;color:#aebccb;line-height:1.5}
+.map-pop .pop-link{display:inline-block;margin-top:.6rem;font-size:.75rem;letter-spacing:.08em;color:var(--gold2);border-bottom:1px solid var(--gold)}
+.map-pop .pop-link:hover{color:#fff}
+.pop-x{position:absolute;top:.35rem;right:.5rem;background:none;border:0;color:var(--mute);font-size:1.1rem;cursor:pointer;line-height:1}.pop-x:hover{color:var(--gold2)}
+.leader{fill:none;stroke:var(--gold);stroke-width:1;stroke-dasharray:3 3}.map-label{fill:#fff;;font-size:20px;font-weight:600}.map-sub{fill:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
 .mapcap{text-align:center;font-size:.85rem;color:var(--mute);margin-top:.5rem}.mapcap b{color:var(--gold2);font-weight:500}
 .stats{border-block:1px solid var(--line);background:var(--ink2)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
 .stats .wrap>div{padding:2.2rem 1rem;text-align:center;border-right:1px solid var(--line)}.stats .wrap>div:last-child{border:0}
-.stats b{display:block;font-family:var(--serif);font-size:3rem;color:var(--gold2);font-weight:600;line-height:1}.stats span{font-size:.78rem;color:var(--mute);letter-spacing:.06em}
+.stats b{display:block;;font-size:3rem;color:var(--gold2);font-weight:600;line-height:1}.stats span{font-size:.78rem;color:var(--mute);letter-spacing:.06em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.two h2{font-size:clamp(2rem,4vw,3rem)}
 .more{color:var(--gold2);border-bottom:1px solid var(--gold);padding-bottom:2px}
-.mapsec{background:var(--ink2);border-block:1px solid var(--line)}.mapsec h2,.explore h2{font-size:clamp(2rem,4vw,3rem)}
+.mapsec{background:var(--ink2);border-block:1px solid var(--line)}.mapsec h2,.explore h2{font-size:clamp(2rem,4vw,3rem);}
 .mapgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;margin-top:2.5rem;align-items:center}
-.dm-bg{fill:#0f2236;stroke:var(--line)}.grid line{stroke:rgba(255,255,255,.04)}.river{fill:none;stroke:#2c5b86;stroke-width:9;stroke-linecap:round;opacity:.55}.river-t{fill:#6fa1cf;font-size:12px;letter-spacing:.3em;opacity:.8}
-.cpin{cursor:pointer}.cpin circle{fill:var(--ink);stroke:var(--gold);stroke-width:1.5;transition:.25s}.cpin text{fill:var(--gold2);font-size:11px;font-weight:600;pointer-events:none}
-.cpin.act circle{fill:var(--gold);r:14}.cpin.act text{fill:var(--ink)}
-.court-list{list-style:none;display:grid;gap:.4rem}.court-list li{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem;border:1px solid transparent;border-radius:4px;transition:.2s;cursor:default}
+/* =====================================================================
+   NEW NCR COURTS MAP — START   (HTML: index.html → "NEW NCR COURTS MAP")
+   ===================================================================== */
+.ncr-wrap{position:relative}
+.ncr-map{width:100%;display:block}
+.dm-bg{fill:#0f2236;stroke:var(--line)}
+/* state areas + border lines */
+.ncr-states path{fill:#14283d;stroke:rgba(228,199,122,.6);stroke-width:1.2;stroke-linejoin:round}
+.ncr-states .nst-delhi{fill:#1d3650;stroke:var(--gold);stroke-width:1.8}   /* Delhi */
+.ncr-states .nst-haryana{fill:#162e46}                                     /* Haryana */
+.ncr-states .nst-uttar-pradesh,.ncr-states .nst-rajasthan{fill:#112538}
+.ncr-lbl{fill:rgba(174,188,203,.5);font-size:11px;letter-spacing:.3em;pointer-events:none}
+.ncr-lbl-dl{fill:var(--gold);opacity:.8}
+/* court pins */
+.cpin{cursor:pointer;outline:none}
+.cpin-dot{fill:var(--gold2)}
+.cpin-lead{stroke:var(--gold);stroke-width:1;stroke-dasharray:2 2}
+.cpin-badge{fill:var(--ink);stroke:var(--gold);stroke-width:1.5;transition:.25s}
+.cpin text{fill:var(--gold2);font-size:11px;font-weight:600;pointer-events:none}
+.cpin:hover .cpin-badge,.cpin:focus .cpin-badge{stroke:#fff}
+.cpin.act .cpin-badge{fill:var(--gold);r:14}.cpin.act text{fill:var(--ink)}
+.cpin.act .cpin-dot{fill:#fff}
+/* court list */
+.court-list{list-style:none;display:grid;gap:.3rem}.court-list li{display:flex;align-items:center;gap:.9rem;padding:.5rem .9rem;border:1px solid transparent;border-radius:4px;transition:.2s;cursor:pointer;outline:none}
+.court-list li:focus-visible{border-color:var(--gold)}
+/* NEW NCR COURTS MAP — END (list highlight styles continue below) */
 .court-list li span{width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:.72rem;flex:none}
 .court-list li.act{background:rgba(201,162,75,.1);border-color:var(--line);color:#fff}.court-list li.act span{background:var(--gold);color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;margin-top:2.5rem}
 .tile{display:block;padding:1.8rem;border:1px solid var(--line);border-radius:6px;background:linear-gradient(160deg,var(--ink2),#102235);position:relative;overflow:hidden;transition:.35s}
 .tile:before{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:.4s}
 .tile:hover{transform:translateY(-5px);border-color:var(--gold)}.tile:hover:before{transform:scaleX(1)}
-.tile b{font-family:var(--serif);color:var(--gold);font-size:1rem;letter-spacing:.2em}.tile h3{font-size:1.7rem;margin:.5rem 0}.tile p{font-size:.88rem;color:#9fb0c2}.tile span{display:inline-block;margin-top:1rem;color:var(--gold2);font-size:.8rem;letter-spacing:.1em}
+.tile b{color:var(--gold);font-size:1rem;letter-spacing:.2em}.tile h3{font-size:1.7rem;margin:.5rem 0}.tile p{font-size:.88rem;color:#9fb0c2}.tile span{display:inline-block;margin-top:1rem;color:var(--gold2);font-size:.8rem;letter-spacing:.1em}
 @media(max-width:900px){.hero-grid,.two,.mapgrid{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr}.stats .wrap>div:nth-child(2){border-right:0}.hero{padding-top:3rem}}
