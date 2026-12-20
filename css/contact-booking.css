@@ -7,7 +7,7 @@
 /* ---- form card ---- */
 .bk-card{position:relative;padding:2.2rem;border-radius:18px;border:1px solid var(--line);
   background:radial-gradient(500px 260px at 100% 0,rgba(201,162,75,.12),transparent),linear-gradient(160deg,var(--ink2),#0f2135);box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.bk-card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--gold),transparent)}
+.bk-card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(900deg,var(--gold),transparent)}
 .bk-head{margin-bottom:1.6rem}
 .bk-step{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .bk-head h2{font-size:1.7rem;margin:.3rem 0 .2rem}
