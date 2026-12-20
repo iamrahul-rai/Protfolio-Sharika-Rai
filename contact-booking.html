@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact &amp; Book a Consultation | Sharika Rai, Advocate</title>
+<meta name="description" content="Book a legal consultation with Sharika Rai, Advocate, Delhi NCR. Send your query online, or call, WhatsApp or email.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/contact.css"><link rel="stylesheet" href="css/contact-booking.css"></head>
+<body class="p-contact">
+<!-- =====================================================================
+     CONTACT & BOOKING PAGE (new) — the header "Contact" link opens this page
+     · The form sends every query to YOUR Google Form, so all answers are saved
+       in your Google account (Google Forms → Responses → linked Google Sheet)
+     · To connect it, paste your Google Form link in contact-form.js
+       (see "GOOGLE FORM SETUP" at the top of that file)
+     · Styles: css/contact-booking.css
+     ===================================================================== -->
+<header class="top" id="top"><a class="brand" href="index.html"><span class="mono">SR</span><span>Sharika Rai<small>Advocate</small></span></a><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('menu')"><i></i><i></i></button><nav><a href="about.html">About</a><a href="skills.html">Core Skills</a><a href="experience.html">Experience</a><a href="working-area.html">Working Area</a><a href="education.html">Education</a><a href="bar.html">Bar Enrolment</a><a href="tech.html">Tech & Languages</a><a href="contact-booking.html" class="on">Contact</a></nav></header>
+
+<!-- ===== CONTACT: HERO ===== -->
+<section class="subhero"><div class="wrap"><a class="back" href="index.html">← Portfolio home</a><p class="eyebrow">Contact &amp; consultation</p><h1>Book a <em class="bk-gold">consultation</em></h1><p class="lead">Tell me briefly about your matter and when suits you. I will reply to confirm a time, usually within one working day.</p></div></section>
+
+<section class="sec"><div class="wrap bk-grid">
+
+<!-- ===== BOOKING FORM (sent to Google Form "Send Your Query" by contact-form.js) =====
+     Choice values below must match the Google Form options exactly:
+     Type of matter: Civil, Consumer, Service Matter, Writ / Constitutional, Property,
+     Family, Criminal, Legal Notice Drafting (anything else is sent as "Other")
+     Meeting: In Person, Phone Call, Video Call -->
+<div class="bk-card rv" id="bookingCard">
+<form id="bookingForm" novalidate>
+<div class="bk-head"><span class="bk-step">Consultation request</span><h2>Send your query</h2><p>Fields marked <b>*</b> are required.</p></div>
+
+<div class="bk-row">
+<label class="bk-f"><span>Full name <b>*</b></span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your name"><em class="bk-err">Please enter your name.</em></label>
+<label class="bk-f"><span>Email <b>*</b></span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com"><em class="bk-err">Please enter a valid email.</em></label>
+</div>
+<div class="bk-row">
+<label class="bk-f"><span>Phone / WhatsApp <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 ()-]{10,16}" placeholder="+91 98765 43210"><em class="bk-err">Please enter a valid phone number.</em></label>
+<label class="bk-f"><span>City</span><input name="city" type="text" autocomplete="address-level2" maxlength="60" placeholder="e.g. New Delhi"></label>
+</div>
+<div class="bk-row">
+<label class="bk-f"><span>Type of matter <b>*</b></span><select name="matter" required><option value="">Select…</option><option>Civil</option><option>Consumer</option><option value="Service Matter">Service matter</option><option>Writ / Constitutional</option><option>Property</option><option>Family</option><option>Criminal</option><option value="Legal Notice Drafting">Legal notice / Drafting</option><option>Other</option></select><em class="bk-err">Please choose a type of matter.</em></label>
+<label class="bk-f"><span>Court / forum</span><select name="court"><option value="">Not sure yet</option><optgroup label="Apex &amp; High Court"><option>Supreme Court of India</option><option>Delhi High Court</option></optgroup><optgroup label="Delhi district courts"><option>Patiala House Courts</option><option>Tis Hazari Courts</option><option>Saket District Courts</option><option>Karkardooma Courts</option><option>Rohini Courts</option><option>Dwarka Courts</option></optgroup><optgroup label="Haryana courts"><option>Gurugram District Courts</option><option>Pataudi Court</option><option>Tauru Court</option><option>Nuh Court</option></optgroup><optgroup label="Tribunals"><option>CAT</option><option>NCDRC / Consumer Commission</option><option>CIC</option></optgroup></select></label>
+</div>
+
+<fieldset class="bk-f bk-modes"><legend>How would you like to meet? <b>*</b></legend>
+<label><input type="radio" name="mode" value="In Person" required><span>In person</span></label>
+<label><input type="radio" name="mode" value="Phone Call"><span>Phone call</span></label>
+<label><input type="radio" name="mode" value="Video Call"><span>Video call</span></label>
+<em class="bk-err">Please choose how you would like to meet.</em></fieldset>
+
+<div class="bk-row">
+<label class="bk-f"><span>Preferred date <b>*</b></span><input name="date" type="date" required><em class="bk-err">Please choose a date from today onwards.</em></label>
+<label class="bk-f"><span>Preferred time <b>*</b></span><select name="time" required><option value="">Select…</option><option>10:00 – 11:00 AM</option><option>11:00 AM – 12:00 PM</option><option>12:00 – 1:00 PM</option><option>2:00 – 3:00 PM</option><option>3:00 – 4:00 PM</option><option>4:00 – 5:00 PM</option><option>5:00 – 6:00 PM</option><option>6:00 – 7:00 PM</option></select><em class="bk-err">Please choose a time.</em></label>
+</div>
+
+<label class="bk-f"><span>Brief of your query <b>*</b></span><textarea name="message" rows="5" required minlength="20" maxlength="1500" placeholder="What happened, the parties involved, any dates or notices, and what you need help with."></textarea><small class="bk-count"><i>0</i> / 1500</small><em class="bk-err">Please describe your query (at least 20 characters).</em></label>
+
+<!-- spam trap: hidden from people, bots fill it in -->
+<label class="bk-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+
+<label class="bk-consent"><input type="checkbox" name="consent" required><span>I agree that my details are shared with Sharika Rai, Advocate, to respond to this query. Sending this form does not create an advocate–client relationship.</span></label>
+<em class="bk-err bk-err-consent">Please tick the box to continue.</em>
+
+<button class="btn solid bk-send" type="submit"><span>Send query</span></button>
+<p class="bk-status" role="status" aria-live="polite"></p>
+</form>
+
+<!-- Shown after a successful send -->
+<div class="bk-done" hidden>
+<div class="bk-tick" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+<h2>Thank you, <span id="bkName"></span></h2>
+<p>Your query has been received. I will contact you to confirm the consultation time.</p>
+<button class="btn" type="button" id="bkAgain">Send another query</button>
+</div>
+</div>
+
+<!-- ===== DIRECT CONTACT (right column) ===== -->
+<aside class="bk-side">
+<a class="card c rv" href="mailto:Legalnaama@gmail.com"><span>Email</span><h3>Legalnaama@gmail.com</h3><p>Send a brief of your matter</p></a>
+<a class="card c rv" href="tel:+918527631233"><span>Phone</span><h3>+91 85276 31233</h3><p>Call for consultations</p></a>
+<a class="card c rv" href="https://wa.me/918527631233" target="_blank" rel="noopener"><span>WhatsApp</span><h3>Message directly</h3><p>Opens WhatsApp chat</p></a>
+<div class="card c rv"><span>Location</span><h3>Delhi NCR, India</h3><p>Supreme Court, Delhi High Court, district courts of Delhi, Gurugram &amp; Nuh. <a class="bk-link" href="working-area.html">See the courts ↗</a></p></div>
+<div class="bk-how rv"><p class="eyebrow">How it works</p><ol><li><b>1</b><span>Send your query with a preferred date and time.</span></li><li><b>2</b><span>I review it and reply to confirm the slot.</span></li><li><b>3</b><span>We meet in person, by phone or on video.</span></li></ol></div>
+</aside>
+
+</div></section>
+<!-- ===== CONTACT & BOOKING PAGE — END ===== -->
+
+<footer class="foot"><div>© 2026 Sharika Rai · Advocate · Delhi NCR</div><div><a href="index.html">Home</a> · <a href="contact-booking.html">Contact</a></div></footer>
+<script src="js.js"></script>
+<script src="contact-form.js"></script>
+</body></html>

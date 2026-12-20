@@ -1,4 +1,5 @@
-.grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}.quote{font-family:var(--serif);font-size:2.2rem;line-height:1.25;color:var(--gold2);border-left:2px solid var(--gold);padding-left:1.5rem;font-style:italic}.src{margin:1rem 0 0 1.5rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.body p{font-size:1.08rem;margin-bottom:1.3rem;color:#c5d0dc}.body b{color:#fff;font-weight:500}.alt{background:var(--ink2);border-top:1px solid var(--line)}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}.facts h3{font-size:3rem;color:var(--gold2)}.facts p{font-size:.82rem;color:var(--mute);letter-spacing:.06em}
+/* POPPINS: font sizes on this page were resized for Poppins (see css/base.css → "POPPINS — SITE-WIDE FONT") */
+.grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}.quote{font-family:var(--serif);font-size:1.55rem;font-weight:400;line-height:1.45;color:var(--gold2);border-left:2px solid var(--gold);padding-left:1.5rem;font-style:italic}.src{margin:1rem 0 0 1.5rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.body p{font-size:1rem;margin-bottom:1.3rem;color:#c5d0dc}.body b{color:#fff;font-weight:500}.alt{background:var(--ink2);border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center}.facts h3{font-size:2.4rem;color:var(--gold2)}.facts p{font-size:.82rem;color:var(--mute);letter-spacing:.06em}
 @media(max-width:800px){.grid{grid-template-columns:1fr;gap:2rem}.facts{grid-template-columns:1fr 1fr}}

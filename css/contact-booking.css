@@ -1,0 +1,80 @@
+/* =====================================================================
+   CONTACT & BOOKING PAGE — styles  (HTML: contact-booking.html)
+   ===================================================================== */
+.bk-gold{font-style:normal;background:linear-gradient(90deg,var(--gold),#f6e3a6,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bk-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:start}
+
+/* ---- form card ---- */
+.bk-card{position:relative;padding:2.2rem;border-radius:18px;border:1px solid var(--line);
+  background:radial-gradient(500px 260px at 100% 0,rgba(201,162,75,.12),transparent),linear-gradient(160deg,var(--ink2),#0f2135);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bk-card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--gold),transparent)}
+.bk-head{margin-bottom:1.6rem}
+.bk-step{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.bk-head h2{font-size:1.7rem;margin:.3rem 0 .2rem}
+.bk-head p{font-size:.82rem;color:var(--mute)}.bk-head b,.bk-f b{color:var(--gold2);font-weight:500}
+
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bk-f{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.05rem;position:relative;border:0;min-width:0}
+.bk-f>span,.bk-f legend{font-size:.78rem;font-weight:500;color:#c5d0dc;letter-spacing:.02em}
+.bk-f input,.bk-f select,.bk-f textarea{width:100%;font:inherit;font-size:.92rem;color:#fff;background:rgba(8,18,30,.6);border:1px solid rgba(201,162,75,.25);border-radius:10px;padding:.75rem .9rem;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.bk-f textarea{resize:vertical;min-height:120px;line-height:1.55}
+.bk-f select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:2.2rem}
+.bk-f select option,.bk-f select optgroup{background:var(--ink);color:#fff}
+.bk-f input::placeholder,.bk-f textarea::placeholder{color:#5f7184}
+.bk-f input:focus,.bk-f select:focus,.bk-f textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.18);background:rgba(8,18,30,.85)}
+.bk-f input[type=date]{color-scheme:dark}
+.bk-count{position:absolute;right:.2rem;top:0;font-size:.7rem;color:var(--mute)}.bk-count i{font-style:normal}
+
+/* consultation mode pills */
+.bk-modes{display:flex;flex-direction:row;flex-wrap:wrap;gap:.6rem;padding:0}
+.bk-modes legend{width:100%;margin-bottom:.4rem}
+.bk-modes label{cursor:pointer}
+.bk-modes label{position:relative}
+.bk-modes input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.bk-modes label span{display:inline-block;padding:.55rem 1.1rem;border:1px solid rgba(201,162,75,.3);border-radius:30px;font-size:.85rem;color:#c5d0dc;transition:.2s}
+.bk-modes label:hover span{border-color:var(--gold);color:#fff}
+.bk-modes input:checked+span{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500;box-shadow:0 6px 18px rgba(201,162,75,.3)}
+.bk-modes input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:2px}
+
+/* consent */
+.bk-consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.78rem;color:#9fb0c2;line-height:1.55;margin:.4rem 0 .3rem;cursor:pointer}
+.bk-consent input{accent-color:var(--gold);width:17px;height:17px;margin-top:.15rem;flex:none}
+
+/* errors (shown only after a failed send attempt) */
+.bk-err{display:none;font-style:normal;font-size:.72rem;color:#ff8f7a}
+.bk-f.bad input,.bk-f.bad select,.bk-f.bad textarea{border-color:#ff8f7a}
+.bk-f.bad .bk-err,.bk-err-consent.show{display:block}
+.bk-f.bad.bk-modes label span{border-color:rgba(255,143,122,.6)}
+
+.bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* send button */
+.bk-send{width:100%;margin-top:1rem;padding:1rem;font-size:.85rem;position:relative}
+.bk-send.busy{pointer-events:none;opacity:.75}
+.bk-send.busy span:after{content:"";display:inline-block;width:13px;height:13px;margin-left:.6rem;vertical-align:-2px;border:2px solid var(--ink);border-right-color:transparent;border-radius:50%;animation:bkspin .7s linear infinite}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.bk-status{font-size:.8rem;margin-top:.7rem;min-height:1.2em;color:var(--mute)}
+.bk-status.err{color:#ff8f7a}
+
+/* success state */
+.bk-done{text-align:center;padding:2.5rem 1rem}
+.bk-done h2{font-size:1.8rem;margin:1rem 0 .4rem}
+.bk-done p{color:#aebccb;max-width:420px;margin:0 auto 1.6rem}
+.bk-tick svg{width:76px;height:76px;fill:none;stroke:var(--gold2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bk-tick circle{stroke-dasharray:151;stroke-dashoffset:151;animation:bkdraw .7s ease forwards}
+.bk-tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:bkdraw .45s .6s ease forwards}
+@keyframes bkdraw{to{stroke-dashoffset:0}}
+
+/* ---- right column ---- */
+.bk-side{display:grid;gap:1rem}
+.bk-side .card{padding:1.3rem 1.4rem}
+.bk-side .c h3{font-size:1.1rem}
+.bk-link{color:var(--gold2);border-bottom:1px solid var(--gold);white-space:nowrap}
+.bk-how{padding:1.3rem 1.4rem;border:1px dashed var(--line);border-radius:6px}
+.bk-how ol{list-style:none;display:grid;gap:.8rem}
+.bk-how li{display:flex;gap:.8rem;align-items:flex-start;font-size:.85rem;color:#b8c5d3}
+.bk-how li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-size:.75rem}
+
+@media(max-width:900px){.bk-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.bk-row{grid-template-columns:1fr;gap:0}.bk-card{padding:1.5rem 1.2rem}}
+/* CONTACT & BOOKING PAGE — END */
