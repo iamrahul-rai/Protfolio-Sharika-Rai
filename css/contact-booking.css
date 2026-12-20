@@ -75,6 +75,18 @@
 .bk-how li{display:flex;gap:.8rem;align-items:flex-start;font-size:.85rem;color:#b8c5d3}
 .bk-how li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--ink);font-size:.75rem}
 
+/* ---- EMBEDDED GOOGLE FORM (contact-booking.html → "EMBEDDED GOOGLE FORM") ----
+   Google's form can't tell the page its height, so it gets a fixed height.
+   If the form gets longer (more questions) increase --gf-h. */
+.bk-embed{--gf-h:2850px}
+.bk-frame{border-radius:12px;overflow:hidden;background:#f0ebf8;border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.bk-frame iframe{display:block;width:100%;height:var(--gf-h);border:0;background:#f0ebf8}
+.bk-alt{font-size:.78rem;color:var(--mute);margin-top:.8rem;text-align:center}
+.bk-side{position:sticky;top:90px}
+@media(max-width:900px){.bk-side{position:static}}
+/* phones: form uses the full screen width so Google's form doesn't scroll sideways */
+@media(max-width:560px){.bk-card.bk-embed{--gf-h:3100px;margin-inline:-4vw;padding:1.4rem 0 1rem;border-radius:0;border-inline:0}.bk-embed:before{border-radius:0}.bk-embed .bk-head{padding:0 4vw}.bk-frame{border-radius:0;border-inline:0}}
+
 @media(max-width:900px){.bk-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.bk-row{grid-template-columns:1fr;gap:0}.bk-card{padding:1.5rem 1.2rem}}
 /* CONTACT & BOOKING PAGE — END */
